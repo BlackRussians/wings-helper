@@ -36,12 +36,16 @@
   
   async function extractRoomNumber() {
 	  console.clear()
-	  const iframe = document.querySelector('iframe[src*="ir02_0100.do"]')
-	  if (!iframe || !iframe.contentDocument) {
-	    console.error("iframe을 찾을 수 없습니다.")
-	    return
+	  
+	  // 최상단부터 모든 iframe을 탐색해 실제 그리드(#IR02_0101_gridSearch)가 있는 문서 찾기
+	  const allDocs = getAllDocuments(window.top.document);
+	  const innerDoc = allDocs.find(doc => doc.querySelector('#IR02_0101_gridSearch'));
+	  
+	  if (!innerDoc) {
+		console.error("객실사용현황 테이블을 찾을 수 없습니다.");
+		return "데이터를 찾을 수 없습니다. (객실사용현황 화면이 열려있는지 확인해주세요)";
 	  }
-	  const innerDoc = iframe.contentDocument
+	  
 	  sortHeader(innerDoc)
 	  await sleep(200)
 	  
