@@ -1,7 +1,14 @@
-/**
- * @version 1.2.2 (update 2026-12-17)
- * @author Soobin Choi
- */
+// ==UserScript==
+// @name         Auto CityLedger Shortcut
+// @version      1.2.2
+// @updateDate   2026-12-17
+// @description  자동 후불 기능 실행을 위한 스크립트와 단축키를 추가합니다.
+// @author       Soobin Choi
+// @match        *://pms.sanhait.com/*
+// @updateURL    https://blackrussians.github.io/wings-helper/Auto-CityLedger-Shortcut/script.user.js
+// @downloadURL  https://blackrussians.github.io/wings-helper/Auto-CityLedger-Shortcut/script.user.js
+// @grant        none
+// ==/UserScript==
 
 (function() {
   'use strict';
