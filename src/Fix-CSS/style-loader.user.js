@@ -5,8 +5,8 @@
 // @description  Wings PMS 내 깨짐을 방지한다.
 // @match        *://pms.sanhait.com/*
 // @resource     Wings_CSS https://blackrussians.github.io/wings-helper/Fix-CSS/style.css
-// @updateURL    https://blackrussians.github.io/wings-helper/style-loader.user.js
-// @downloadURL  https://blackrussians.github.io/wings-helper/style-loader.user.js
+// @updateURL    https://blackrussians.github.io/wings-helper/Fix-CSS/style-loader.user.js
+// @downloadURL  https://blackrussians.github.io/wings-helper/Fix-CSS/style-loader.user.js
 // @grant        GM_addStyle
 // @grant        GM_getResourceText
 // ==/UserScript==
