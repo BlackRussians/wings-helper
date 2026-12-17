@@ -6,8 +6,8 @@
 // @author       Soobin Choi
 // @match        *://pms.coolstay.co.kr/*
 // @match        *://pms-hotel.coolstay.co.kr/*
-// @updateURL    https://blackrussians.github.io/wings-helper/Coolstay-Enable Drag/script.user.js
-// @downloadURL  https://blackrussians.github.io/wings-helper/Coolstay-Enable Drag/script.user.js
+// @updateURL    https://blackrussians.github.io/wings-helper/Coolstay-Enable-Drag/script.user.js
+// @downloadURL  https://blackrussians.github.io/wings-helper/Coolstay-Enable-Drag/script.user.js
 // @grant        none
 // ==/UserScript==
 
