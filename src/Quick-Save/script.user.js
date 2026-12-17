@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Quick Save
-// @version      1.3.0
-// @updateDate   2026-12-17
+// @version      1.3.1
+// @updateDate   2026-12-18
 // @description  빠른 저장을 위한 단축키들을 추가합니다.
 // @author       Soobin Choi
 // @match        *://pms.sanhait.com/*
@@ -217,12 +217,12 @@
         return findInContainer(popup, 'textarea', () => true);
     };
 
-    // 비고란에 포함된 제외 단어('현장', '카드', '이체') 목록 반환
+    // 비고란에 포함된 제외 단어('현장', '현금', '카드', '이체') 목록 반환
     const getBlockedRemarkKeywords = (popup) => {
         const remarkInput = getRemarkInput(popup);
         if (!remarkInput) return [];
         const text = remarkInput.value || '';
-        return ['현장', '카드', '이체'].filter((word) => text.includes(word));
+        return ['현장', '현금', '카드', '이체'].filter((word) => text.includes(word));
     };
 
     // 고객명 뒤에 기호('*' 또는 '@') 추가
