@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Clean List Room Picker
-// @version      1.2.1
+// @version      1.2.0
 // @updateDate   2026-12-17
-// @description  청소표 작성 시 유용한 기능을 제공합니다.
+// @description  청소표 작성 시 유용한 기능을 제공합니다. 테스트
 // @author       Soobin Choi
 // @match        *://pms.sanhait.com/*
 // @updateURL    https://blackrussians.github.io/wings-helper/Clean-List-Room-Picker/script.user.js
