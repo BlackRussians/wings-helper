@@ -40,10 +40,10 @@
 
 /* 입실 - 여권번호,차량번호 */
 #FD01_0600_V03_frmE01 > div > table > tbody > tr:nth-child(23) > th {
-	font-size: 12px !important;
+	font-size: 40px !important;
 }
 
 /* 재실목록 - 여권번호,차량번호 */
 #FD01_0700_V03_frmE > div > table > tbody > tr:nth-child(23) > th {
-	font-size: 12px !important;
+	font-size: 40px !important;
 }
