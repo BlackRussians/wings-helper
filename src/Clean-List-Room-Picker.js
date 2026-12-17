@@ -1,0 +1,225 @@
+/**
+ * @version 1.2.1 (update 2026-12-17)
+ * @author Soobin Choi
+ */
+
+(() => {
+  'use strict';
+
+  // ==========================================
+  // [1] 주요 코드
+  // ==========================================
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms))
+  }
+
+  async function sortHeader(innerDoc) {
+    const coHeader = innerDoc.querySelector(
+      '#IR02_0101_gridSearch > div.k-grid-header > div > table > thead > tr > th:nth-child(8)'
+    );
+    const roomNumHeader = innerDoc.querySelector(
+      '#IR02_0101_gridSearch > div.k-grid-header > div > table > thead > tr > th:nth-child(3)'
+    );
+
+    if (coHeader) coHeader.click();
+    await sleep(200)
+    if (roomNumHeader) roomNumHeader.click();
+    await sleep(200)
+  }
+  
+  async function extractRoomNumber() {
+	  console.clear()
+	  const iframe = document.querySelector('iframe[src*="ir02_0100.do"]')
+	  if (!iframe || !iframe.contentDocument) {
+	    console.error("iframe을 찾을 수 없습니다.")
+	    return
+	  }
+	  const innerDoc = iframe.contentDocument
+	  sortHeader(innerDoc)
+	  await sleep(200)
+	  
+	  const rows = innerDoc.querySelectorAll(
+	    "#IR02_0101_gridSearch > div.k-grid-content > table > tbody > tr"
+	  );
+	
+	  const roomFloors = {};
+	  const stayRooms = [];
+	  let breakfastCount = 0;
+    let dueOutCount = 0;
+    let stayCount = 0;
+	  
+	  // 기준일자 추출 및 Date 객체 생성
+		const bodyText = innerDoc.body ? innerDoc.body.innerText : "";
+  	const dateMatch = bodyText.match(/기준일자\s*:\s*(\d{4}-\d{2}-\d{2})/);
+  	const dateStr = dateMatch[1];
+  	const today = new Date(dateStr);
+  	today.setHours(0, 0, 0, 0);
+	
+	  for (const row of rows) {
+	    const roomCell = row.querySelector("td:nth-child(3)");
+	    const nameCell = row.querySelector("td:nth-child(4)");
+	    const dateCell = row.querySelector("td:nth-child(8)");
+	    const countCell = row.querySelector("td:nth-child(9)");
+			if (nameCell && nameCell.textContent.trim().includes("하우스키핑")) {
+		      continue;
+		  }
+	    if (roomCell && dateCell) {
+	      const roomNums = roomCell.textContent.split(/[\s,/\n]+/).map(num => num.trim().replace(/^0+/, "")).filter(num => num.length > 0);
+	      const roomCount = countCell ? parseInt(countCell.textContent.trim(), 10) || roomNums.length : roomNums.length;
+	      
+	      let dateText = dateCell.textContent.trim();
+	      if (!dateText) continue;
+	
+	      const coDate = new Date(dateText);
+	      coDate.setHours(0,0,0,0);
+	
+	      const diffDays = (coDate - today) / (1000 * 60 * 60 * 24);
+	
+	      for (const roomNum of roomNums) {
+	        if (diffDays === 1) {
+	          const floorDigit = roomNum.charAt(0);
+	          if (!roomFloors[floorDigit]) roomFloors[floorDigit] = [];
+	          roomFloors[floorDigit].push(roomNum);
+	        } else if (diffDays >= 2) {
+	          stayRooms.push(roomNum);
+	        }
+      	}
+      	if (diffDays === 1) {
+        dueOutCount += roomCount;
+      	} else if (diffDays >= 2) {
+        stayCount += roomCount;
+      	}
+	    }
+	    // 조식 신청 객실 수 계산
+	    if (nameCell) {
+	        const nameText = nameCell.textContent.trim();
+	        // 문자열 안에 '@'가 있으면 카운트 증가
+	        if (nameText.includes("@")) {
+	          breakfastCount++;
+	        }
+	      }
+	  }
+	
+	  // 내일 퇴실 룸 층별 문자열 생성
+	  let checkoutRooms = "";
+	  for (const floorDigit of Object.keys(roomFloors).sort()) {
+  		checkoutRooms += roomFloors[floorDigit].join(" ") + "\n";
+	  }
+	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b>\n` + checkoutRooms;
+	
+	  // 이틀 이상 퇴실 룸 문자열 생성
+	  let stayRoomsText = `<b>연박(${stayCount}):</b>\n${stayRooms.join(" ")}`;
+	  sortHeader(innerDoc)
+	  sortHeader(innerDoc)
+	
+	  return `<b>조식신청: ${breakfastCount} 객실</b>\n\n${stayRoomsText}\n\n${checkoutRoomsText}`
+	}
+  
+  async function main() {
+	  // Sweetalert2 라이브러리 import
+    if (!window.Swal) {
+      const script = document.createElement("script")
+      script.src = "https://cdn.jsdelivr.net/npm/sweetalert2@11"
+      script.async = true
+      document.head.appendChild(script)
+      await sleep(100)
+    }
+	  
+
+    const resultText = await extractRoomNumber();
+    
+    Swal.fire({
+      title: "추출 결과",
+      html: `
+      <style>.swal2-html-container { text-align: left !important; white-space: pre-wrap; }
+      </style>${resultText}
+      `,
+      confirmButtonText: '확인',
+      confirmButtonColor: "#736252",
+      icon: "success", 
+    });
+
+	}
+
+  // ==========================================
+  // 모든 iframe 및 Main Document 탐색 함수
+  // ==========================================
+  function getAllDocuments(root = document) {
+    let docs = [root];
+    try {
+      root.querySelectorAll('iframe, frame').forEach(iframe => {
+        try {
+          const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+          if (iframeDoc) docs = docs.concat(getAllDocuments(iframeDoc));
+        } catch (e) {}
+      });
+    } catch (e) {}
+    return docs;
+  }
+
+  // ==========================================
+  // [출력] 영역 상단 부모 컨테이너 왼쪽에 주입
+  // ==========================================
+  function injectButton() {
+    getAllDocuments().forEach(doc => {
+      // 1. '객실사용현황' 타이틀 탐색
+      const titleElements = Array.from(doc.querySelectorAll('*')).filter(el => 
+        el.children.length === 0 && el.textContent.trim().includes('객실사용현황')
+      );
+
+      if (titleElements.length === 0) return;
+
+      titleElements.forEach(titleEl => {
+        // 팝업 영역 잡기
+        const popupArea = titleEl.closest('div[style*="position"], div[class*="pop"], td, body') || doc.body;
+
+        // 팝업 내부의 '출력' 글자를 가진 최하위 노드 탐색
+        const printTextNodes = Array.from(popupArea.querySelectorAll('*')).filter(el => 
+          el.children.length === 0 && (el.textContent.trim() === '출력' || el.value === '출력')
+        );
+
+        printTextNodes.forEach(textEl => {
+          // [출력] 텍스트를 감싸고 있는 클릭 가능 레이어 또는 셀(td/div) 탐색
+          const btnWrapper = textEl.closest('td, div, button, a') || textEl;
+          const btnContainer = btnWrapper.parentElement;
+
+          // 중복 생성 방지
+          if (btnContainer && !btnContainer.querySelector('.room-status-custom-btn')) {
+            const newBtn = doc.createElement('button');
+            newBtn.type = 'button';
+            newBtn.className = 'room-status-custom-btn';
+            newBtn.textContent = '객실 청소표 추출';
+            
+            // 버튼 스타일 (팝업 우상단 출력 버튼 왼쪽)
+            newBtn.style.cssText = `
+              margin-right: 6px;
+              padding: 2px 8px;
+              background-color: #736252 !important;
+              color: #ffffff !important;
+              border: 1px solid #736252 !important;
+              border-radius: 3px !important;
+              cursor: pointer !important;
+              font-size: 14px !important;
+              font-weight: bold !important;
+              display: inline-block !important;
+              vertical-align: middle !important;
+              z-index: 999999 !important;
+            `;
+
+            newBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              main();
+            });
+
+            // [출력]과 [닫기]를 감싸는 영역의 '맨 첫 번째(왼쪽)'에 주입
+            btnContainer.insertBefore(newBtn, btnContainer.firstChild);
+          }
+        });
+      });
+    });
+  }
+
+  // 0.5초마다 팝업 출현을 지속적으로 체크
+  setInterval(injectButton, 500);
+})();
