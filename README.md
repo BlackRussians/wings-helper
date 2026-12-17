@@ -37,10 +37,11 @@ Wings Helper의 스크립트는 **Tampermonkey**를 통해 설치하고 사용�
 
 | 스크립트 | 설명 | 설치 |
 |:---|:---|:---:|
-| 🎨 Fix CSS | Wings 웹 스타일 개선 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Fix-CSS/style-loader.user.js) |
-| ⚡ Auto CityLedger Shortcut | CityLedger 업무 단축 기능 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Auto-CityLedger-Shortcut/script.user.js) |
-| 🏨 Clean List Room Picker | 객실 선택 편의 기능 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Clean-List-Room-Picker/script.user.js) |
-| 💾 Quick Save | 빠른 저장 기능 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Quick-Save/script.user.js) |
+| Coolstay Enable Drag | Coolstay 모텔, 호텔 사이트에서 드래그 허용 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Coolstay-Enable-Drag/script.user.js) |
+| Fix CSS | Wings PMS 깨짐 방지 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Fix-CSS/style-loader.user.js) |
+| Auto CityLedger Shortcut | 자동후불 기능 및 단축키 추가 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Auto-CityLedger-Shortcut/script.user.js) |
+| Clean List Room Picker | 청소 객실 목록 추출 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Clean-List-Room-Picker/script.user.js) |
+| Quick Save | Wings내 빠른 저장 기능 추가 | [📥 설치하기](https://blackrussians.github.io/wings-helper/Quick-Save/script.user.js) |
 
 ## ⚠️ 주의사항
 
