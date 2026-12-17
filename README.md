@@ -56,8 +56,3 @@ Wings Helper의 스크립트는 **Tampermonkey**를 통해 설치하고 사용�
 This project is an unofficial userscript developed to improve workflow efficiency within a hotel environment.
 
 It is not affiliated with or endorsed by the official Wings system provider.
-
----
-
-**Wings Helper**  
-Made for a better hotel workflow.
