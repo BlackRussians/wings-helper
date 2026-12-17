@@ -1,13 +1,22 @@
+// ==UserScript==
+// @name         Quick Save
+// @version      1.3.0
+// @updateDate   2026-12-17
+// @description  빠른 저장을 위한 단축키들을 추가합니다.
+// @author       Soobin Choi
+// @match        *://pms.sanhait.com/*
+// @updateURL    https://blackrussians.github.io/wings-helper/Quick-Save/script.user.js
+// @downloadURL  https://blackrussians.github.io/wings-helper/Quick-Save/script.user.js
+// @grant        none
+// ==/UserScript==
 /**
- * @version 1.3.0 (update 2026-12-17)
- * @author Soobin Choi
- * @description
  * - 팝업 컨테이너 내부에서만 동작
  * - Ctrl+Shift+Z : 고객명 뒤 '*' -> 비고 '후불' -> 저장 -> 확인 -> 닫기
  * - Ctrl+Shift+X : 고객명 뒤 '@' -> 비고 '후불' -> 저장 -> 확인 -> 닫기
  * - Ctrl+Shift+S : 저장 -> 확인
  * - Ctrl+Shift+D : 저장 -> 확인 -> 닫기
  */
+
 (function () {
     const HANDLER_KEY = '_wingsShortcutHandlerV22';
     const OBSERVER_KEY = '_wingsShortcutObserverV22';
