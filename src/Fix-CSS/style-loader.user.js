@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Wings PMS 깨짐 방지
 // @version      1.0.0
-// @match        *://https://pms.sanhait.com/*
+// @match        *://pms.sanhait.com/*
 // @resource     Wings_CSS https://blackrussians.github.io/wings-helper/Fix-CSS/style.css
 // @updateURL    https://blackrussians.github.io/wings-helper/style-loader.user.js
 // @downloadURL  https://blackrussians.github.io/wings-helper/style-loader.user.js
