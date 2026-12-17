@@ -18,6 +18,8 @@
  */
 
 (function () {
+    if (window.top !== window.self) return;
+    
     const HANDLER_KEY = '_wingsShortcutHandlerV22';
     const OBSERVER_KEY = '_wingsShortcutObserverV22';
 
