@@ -1,4 +1,4 @@
-name: Obfuscate and Deploy
+name: Build Tampermonkey Scripts
 
 on:
   push:
@@ -22,10 +22,37 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Obfuscate JS and Copy CSS
+      - name: Obfuscate UserScripts Safely
         run: |
-          cp -r src dist
-          npx javascript-obfuscator dist --output dist --compact true --string-array true --string-array-encoding 'base64'
+          mkdir -p dist
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const { execSync } = require("child_process");
+
+            function processDir(srcDir, destDir) {
+              fs.mkdirSync(destDir, { recursive: true });
+              for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+                const srcPath = path.join(srcDir, entry.name);
+                const destPath = path.join(destDir, entry.name);
+                if (entry.isDirectory()) {
+                  processDir(srcPath, destPath);
+                } else if (entry.name.endsWith(".user.js")) {
+                  const content = fs.readFileSync(srcPath, "utf8");
+                  const match = content.match(/(\/\/ ==UserScript==[\s\S]*?\/\/ ==\/UserScript==)/);
+                  const header = match ? match[1] + "\n\n" : "";
+                  const body = match ? content.replace(match[1], "") : content;
+                  fs.writeFileSync("temp_body.js", body);
+                  execSync("npx javascript-obfuscator temp_body.js --output temp_obf.js --compact true --string-array true --string-array-encoding base64");
+                  const obfBody = fs.readFileSync("temp_obf.js", "utf8");
+                  fs.writeFileSync(destPath, header + obfBody);
+                } else {
+                  fs.copyFileSync(srcPath, destPath);
+                }
+              }
+            }
+            processDir("src", "dist");
+          '
 
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
