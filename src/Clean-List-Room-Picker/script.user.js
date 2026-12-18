@@ -142,7 +142,6 @@
     Swal.fire({
       title: "추출 결과",
 	  position: "top",      // 1. 창을 화면 최상단에 배치 (기본값: 'center')
-      heightAuto: false,    // 2. 기존 PMS 페이지 레이아웃 높이 왜곡 방지
       html: `
       <style>
 	  	.swal2-container {
