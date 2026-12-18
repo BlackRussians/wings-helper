@@ -1,4 +1,4 @@
-name: Build Tampermonkey Scripts
+name: Build & Deploy UserScripts
 
 on:
   push:
