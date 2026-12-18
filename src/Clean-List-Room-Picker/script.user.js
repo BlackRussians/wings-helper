@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Clean List Room Picker
-// @version      1.2.5
+// @version      1.2.6
 // @updateDate   2026-12-17
 // @description  청소표 작성 시 유용한 기능을 제공합니다.
 // @author       Soobin Choi
@@ -146,7 +146,7 @@
       <style>
 	  	.swal2-container {
 			z-index: 9999999 !important;
-			padding-top: 80px !important; /* 상단 여백 조절 (원하는 높이만큼 픽셀 수정) */
+			padding-top: 160px !important; /* 상단 여백 조절 (원하는 높이만큼 픽셀 수정) */
 			}
 		.swal2-html-container { 
             text-align: left !important; 
