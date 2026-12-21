@@ -142,40 +142,63 @@
     const resultText = await extractRoomNumber();
 
 	// 모달을 닫지 않고 우측 상단에 띄우는 SweetAlert2 스타일 Toast 함수
+    // SweetAlert2 순정 Toast 디자인 & 애니메이션 완벽 재현 함수 (모달 유지용)
     function showCopyToast(message) {
       const existingToast = document.getElementById('custom-swal-toast');
       if (existingToast) existingToast.remove();
 
       const toast = document.createElement('div');
       toast.id = 'custom-swal-toast';
-      toast.innerHTML = `
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="color:#a5dc86; font-size:20px; font-weight:bold;">✔</span>
-          <span style="color:#545454; font-size:15px; font-weight:600;">${message}</span>
-        </div>
-      `;
+      // SweetAlert2 내장 클래스 그대로 적용 (애니메이션 및 아이콘 동작)
+      toast.className = 'swal2-popup swal2-toast swal2-icon-success swal2-show';
       toast.style.cssText = `
         position: fixed;
         bottom: 30px;
         left: 50%;
-		transform: translateX(-50%);
+        transform: translateX(-50%);
         z-index: 10000000;
-        background: #ffffff;
-        padding: 14px 20px;
-        border-radius: 5px;
-        box-shadow: 0 0 10px rgba(0,0,0,0.15);
-        border-left: 5px solid #736252;
-        font-family: inherit;
-		white-space: nowrap;
-        animation: fadeInDown 0.3s ease;
+        display: grid;
+        width: auto;
+        min-width: 260px;
+        max-width: 90vw;
+        margin: 0;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
       `;
+
+      toast.innerHTML = `
+        <div class="swal2-icon swal2-success swal2-icon-show" style="display: flex;">
+          <div class="swal2-success-circular-line-left" style="background-color: rgb(255, 255, 255);"></div>
+          <span class="swal2-success-line-tip"></span>
+          <span class="swal2-success-line-long"></span>
+          <div class="swal2-success-ring"></div>
+          <div class="swal2-success-fix" style="background-color: rgb(255, 255, 255);"></div>
+          <div class="swal2-success-circular-line-right" style="background-color: rgb(255, 255, 255);"></div>
+        </div>
+        <h2 class="swal2-title" style="display: block; align-self: center; margin: 0 0.8em; font-size: 1em;">${message}</h2>
+        <div class="swal2-timer-progress-bar-container">
+          <div class="swal2-timer-progress-bar" style="width: 100%;"></div>
+        </div>
+      `;
+
       document.body.appendChild(toast);
 
+      const duration = 2000; // 유지 시간 (2초)
+      const progressBar = toast.querySelector('.swal2-timer-progress-bar');
+
+      // 1. 하단 타이머 진행 바 줄어드는 애니메이션 시작
       setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 1800);
+        if (progressBar) {
+          progressBar.style.transition = `width ${duration}ms linear`;
+          progressBar.style.width = '0%';
+        }
+      }, 20);
+
+      // 2. 시간이 끝나면 SweetAlert2 순정 퇴장 애니메이션(swal2-hide) 실행 후 제거
+      setTimeout(() => {
+        toast.classList.remove('swal2-show');
+        toast.classList.add('swal2-hide');
+        setTimeout(() => toast.remove(), 150);
+      }, duration);
     }
     
     Swal.fire({
