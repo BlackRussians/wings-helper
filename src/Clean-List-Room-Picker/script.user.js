@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Clean List Room Picker
-// @version      1.2.3
+// @version      1.2.4
 // @updateDate   2026-12-17
 // @description  청소표 작성 시 유용한 기능을 제공합니다.
 // @author       Soobin Choi
@@ -229,14 +229,14 @@
 		.swal2-html-container { 
             text-align: left !important; 
             white-space: pre-wrap;
+            /*-webkit-user-select: text !important;
+            user-select: text !important;
+            cursor: text !important;*/
+        }
+		/*.swal2-html-container * {
             user-select: text !important;
             -webkit-user-select: text !important;
-            cursor: text !important;
-        }
-		.swal2-html-container * {
-            user-select: text !important;
-            -webkit-user-select: text !important;
-        }
+        }*/
 		.btn-copy-swal {
 			display: inline-flex;
 			align-items: center;
@@ -267,15 +267,14 @@
       </style>${resultText}
       `,
 	  didOpen: (popup) => {
-        const box = popup.querySelector('.swal2-html-container');
-        if (box) {
-          ['selectstart', 'mousedown', 'copy'].forEach(evt => box.addEventListener(evt, e => e.stopPropagation()));
-        }
-		// 클래스명을 .btn-copy-swal 로 일치시킴
+        // const box = popup.querySelector('.swal2-html-container');
+        // if (box) {
+        //   ['selectstart', 'mousedown', 'copy'].forEach(evt => box.addEventListener(evt, e => e.stopPropagation()));
+        // }
         popup.querySelectorAll('.btn-copy-swal').forEach(btn => {
           btn.onclick = () => {
             navigator.clipboard.writeText(btn.dataset.copy).then(() => {
-              showCopyToast('클립보드에 복사되었습니다!');
+              showCopyToast('클립보드에 복사되었습니다');
             });
           };
         });
