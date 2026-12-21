@@ -156,8 +156,9 @@
       `;
       toast.style.cssText = `
         position: fixed;
-        top: 20px;
-        right: 20px;
+        bottom: 30px;
+        left: 50%;
+		transform: translateX(-50%);
         z-index: 10000000;
         background: #ffffff;
         padding: 14px 20px;
@@ -165,6 +166,7 @@
         box-shadow: 0 0 10px rgba(0,0,0,0.15);
         border-left: 5px solid #736252;
         font-family: inherit;
+		white-space: nowrap;
         animation: fadeInDown 0.3s ease;
       `;
       document.body.appendChild(toast);
@@ -197,9 +199,12 @@
     		color: #ffffff;
 		    border: none;
 		    border-radius: 0.25em; /* Swal 기본 버튼 둥글기 */
-		    padding: 0.625em 1.1em; /* Swal 기본 버튼 여백 */
-		    font-size: 1em;
+		    padding: 0.2em 0.6em; /* Swal 기본 버튼 여백 */
+		    font-size: 0.78em;
 		    font-weight: 500;
+			line-height: 1.2;
+			vertical-align: middle; /* 옆 글자와 높이 맞춤 */
+			margin-left: 4px;       /* 제목과의 간격 */
 		    cursor: pointer;
 		    box-shadow: 0 0 0 3px transparent;
 		    transition: background-color 0.15s ease, box-shadow 0.15s ease;
