@@ -237,7 +237,7 @@
 			color: #ffffff !important;
 			border: none !important;
 			border-radius: 0.25em !important;
-			padding: 0.25em 0.65em !important;
+			padding: 0.32em 0.65em 0.25em 0.65em !important;
 			font-size: 0.78em !important;
 			font-weight: 500 !important;
 			line-height: 1.2 !important;
