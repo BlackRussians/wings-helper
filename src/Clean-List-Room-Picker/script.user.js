@@ -229,32 +229,23 @@
 		.swal2-html-container { 
             text-align: left !important; 
             white-space: pre-wrap;
-            /*-webkit-user-select: text !important;
-            user-select: text !important;
-            cursor: text !important;*/
         }
-		/*.swal2-html-container * {
-            user-select: text !important;
-            -webkit-user-select: text !important;
-        }*/
 		.btn-copy-swal {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-    		background-color: #736252;
-    		color: #ffffff;
-		    border: none;
-		    border-radius: 0.25em; /* Swal 기본 버튼 둥글기 */
-		    padding: 0.2em 0.6em; /* Swal 기본 버튼 여백 */
-		    font-size: 0.78em;
-		    font-weight: 500;
-			line-height: 1.2;
-			vertical-align: middle; /* 옆 글자와 높이 맞춤 */
-			margin-left: 4px;       /* 제목과의 간격 */
-		    cursor: pointer;
-		    box-shadow: 0 0 0 3px transparent;
-		    transition: background-color 0.15s ease, box-shadow 0.15s ease;
-  		}
+			display: inline-block !important;
+			background-color: #736252 !important;
+			color: #ffffff !important;
+			border: none !important;
+			border-radius: 0.25em !important;
+			padding: 0.25em 0.65em !important;
+			font-size: 0.78em !important;
+			font-weight: 500 !important;
+			line-height: 1.2 !important;
+			vertical-align: middle !important;
+			margin-left: 4px !important;
+			cursor: pointer !important;
+			box-shadow: 0 0 0 3px transparent;
+			transition: background-color 0.15s ease, box-shadow 0.15s ease;
+		}
 		/* 마우스를 올렸을 때 살짝 어두워지는 효과 */
 		.btn-copy-swal:hover {
 			background-color: #5e5043; 
