@@ -233,11 +233,6 @@
       confirmButtonColor: "#736252",
       icon: "success", 
     });
-      },
-      confirmButtonText: '확인',
-      confirmButtonColor: "#736252",
-      icon: "success", 
-    });
   }
 
   // ==========================================
