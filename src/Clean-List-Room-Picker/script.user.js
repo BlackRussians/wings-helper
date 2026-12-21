@@ -113,7 +113,7 @@
 	
 	  // 이틀 이상 퇴실 룸 문자열 생성
 	  //let stayRoomsText = `<b>연박(${stayCount}):</b>\n${stayRooms.join(" ")}`;
-	  let stayRoomsText = `<b>연박(${stayCount}):</b> <span role="button" tabindex="0" class="btn-copy-swal" data-copy="${stayRooms.join(" ")}">복사</span>\n${stayRooms.join(" ")}`;
+	  let stayRoomsText = `<b>연박(${stayCount}):</b> <button type="button" class="btn-copy-swal" data-copy="${stayRooms.join(" ")}">복사</button>\n${stayRooms.join(" ")}`;
 	  
 		// 내일 퇴실 룸 층별 문자열 생성
 	  let checkoutRooms = "";
@@ -121,7 +121,7 @@
   		checkoutRooms += roomFloors[floorDigit].join(" ") + "\n";
 	  }
 	  //let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b>\n` + checkoutRooms;
-	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b> <span role="button" tabindex="0" class="btn-copy-swal" data-copy="${checkoutRooms.trim()}">복사</span>\n` + checkoutRooms;
+	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b> <button type="button" class="btn-copy-swal" data-copy="${checkoutRooms.trim()}">복사</button>\n` + checkoutRooms;
 	
 	  sortHeader(innerDoc)
 	  sortHeader(innerDoc)
@@ -244,7 +244,6 @@
 			vertical-align: middle !important;
 			margin-left: 4px !important;
 			cursor: pointer !important;
-			user-select: none !important;
 			box-shadow: 0 0 0 3px transparent;
 			transition: background-color 0.15s ease, box-shadow 0.15s ease;
 		}
