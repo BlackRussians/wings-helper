@@ -116,10 +116,12 @@
 	  for (const floorDigit of Object.keys(roomFloors).sort()) {
   		checkoutRooms += roomFloors[floorDigit].join(" ") + "\n";
 	  }
-	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b>\n` + checkoutRooms;
+	  //let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b>\n` + checkoutRooms;
+	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b> <button type="button" class="copy-btn" data-copy="${checkoutRooms.trim()}">복사</button>\n` + checkoutRooms;
 	
 	  // 이틀 이상 퇴실 룸 문자열 생성
-	  let stayRoomsText = `<b>연박(${stayCount}):</b>\n${stayRooms.join(" ")}`;
+	  //let stayRoomsText = `<b>연박(${stayCount}):</b>\n${stayRooms.join(" ")}`;
+	  let stayRoomsText = `<b>연박(${stayCount}):</b> <button type="button" class="copy-btn" data-copy="${stayRooms.join(" ")}">복사</button>\n${stayRooms.join(" ")}`;
 	  sortHeader(innerDoc)
 	  sortHeader(innerDoc)
 	
@@ -162,6 +164,13 @@
         if (box) {
           ['selectstart', 'mousedown', 'copy'].forEach(evt => box.addEventListener(evt, e => e.stopPropagation()));
         }
+		popup.querySelectorAll('.copy-btn').forEach(btn => {
+          btn.onclick = () => {
+            navigator.clipboard.writeText(btn.dataset.copy);
+            btn.textContent = '복사됨!';
+            setTimeout(() => btn.textContent = '복사', 1000);
+		  };
+		});
       },
       confirmButtonText: '확인',
       confirmButtonColor: "#736252",
