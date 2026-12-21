@@ -232,6 +232,9 @@
         }
 		.btn-copy-swal {
 			display: inline-block !important;
+			height: auto !important;              /* 추가 1: 사이트 기본 버튼 고정 높이 무력화 */
+			min-height: 0 !important;             /* 추가 2: 최소 높이 제한 해제 */
+			box-sizing: content-box !important;   /* 추가 3: 패딩이 안쪽으로 찌그러지는 현상 방지 */
 			background-color: #736252 !important;
 			color: #ffffff !important;
 			border: none !important;
