@@ -111,17 +111,18 @@
 	      }
 	  }
 	
-	  // 내일 퇴실 룸 층별 문자열 생성
+	  // 이틀 이상 퇴실 룸 문자열 생성
+	  //let stayRoomsText = `<b>연박(${stayCount}):</b>\n${stayRooms.join(" ")}`;
+	  let stayRoomsText = `<b>연박(${stayCount}):</b> <span role="button" tabindex="0" class="btn-copy-swal" data-copy="${stayRooms.join(" ")}">복사</span>\n${stayRooms.join(" ")}`;
+	  
+		// 내일 퇴실 룸 층별 문자열 생성
 	  let checkoutRooms = "";
 	  for (const floorDigit of Object.keys(roomFloors).sort()) {
   		checkoutRooms += roomFloors[floorDigit].join(" ") + "\n";
 	  }
 	  //let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b>\n` + checkoutRooms;
-	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b> <button type="button" class="btn-copy-swal" data-copy="${checkoutRooms.trim()}">복사</button>\n` + checkoutRooms;
+	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b> <span role="button" tabindex="0" class="btn-copy-swal" data-copy="${checkoutRooms.trim()}">복사</span>\n` + checkoutRooms;
 	
-	  // 이틀 이상 퇴실 룸 문자열 생성
-	  //let stayRoomsText = `<b>연박(${stayCount}):</b>\n${stayRooms.join(" ")}`;
-	  let stayRoomsText = `<b>연박(${stayCount}):</b> <button type="button" class="btn-copy-swal" data-copy="${stayRooms.join(" ")}">복사</button>\n${stayRooms.join(" ")}`;
 	  sortHeader(innerDoc)
 	  sortHeader(innerDoc)
 	
@@ -232,9 +233,6 @@
         }
 		.btn-copy-swal {
 			display: inline-block !important;
-			height: auto !important;              /* 추가 1: 사이트 기본 버튼 고정 높이 무력화 */
-			min-height: 0 !important;             /* 추가 2: 최소 높이 제한 해제 */
-			box-sizing: content-box !important;   /* 추가 3: 패딩이 안쪽으로 찌그러지는 현상 방지 */
 			background-color: #736252 !important;
 			color: #ffffff !important;
 			border: none !important;
@@ -246,6 +244,7 @@
 			vertical-align: middle !important;
 			margin-left: 4px !important;
 			cursor: pointer !important;
+			user-select: none !important;
 			box-shadow: 0 0 0 3px transparent;
 			transition: background-color 0.15s ease, box-shadow 0.15s ease;
 		}
