@@ -201,7 +201,7 @@
       wrapper.appendChild(toast);
       document.body.appendChild(wrapper);
 
-      const duration = 500; // 0.5초 유지
+      const duration = 600; // 0.5초 유지
       const progressBar = toast.querySelector('.custom-toast-progress');
 
       // 3. 브라우저 렌더링 직후 게이지 바 애니메이션 시작
@@ -237,7 +237,7 @@
 			color: #ffffff !important;
 			border: none !important;
 			border-radius: 0.25em !important;
-			padding: 0.4em 0.65em 0.12em 0.65em !important;
+			padding: 0.35em 0.65em 0.17em 0.65em !important;
 			font-size: 0.78em !important;
 			font-weight: 500 !important;
 			line-height: 1.2 !important;
