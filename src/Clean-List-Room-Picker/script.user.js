@@ -200,7 +200,7 @@
       wrapper.appendChild(toast);
       document.body.appendChild(wrapper);
 
-      const duration = 800; // 0.8초 유지
+      const duration = 500; // 0.5초 유지
       const progressBar = toast.querySelector('.custom-toast-progress');
 
       // 3. 브라우저 렌더링 직후 게이지 바 애니메이션 시작
