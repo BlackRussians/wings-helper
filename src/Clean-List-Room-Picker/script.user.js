@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Clean List Room Picker
-// @version      1.2.4
+// @version      1.2.3
 // @updateDate   2026-12-17
 // @description  청소표 작성 시 유용한 기능을 제공합니다.
 // @author       Soobin Choi
