@@ -200,7 +200,7 @@
       wrapper.appendChild(toast);
       document.body.appendChild(wrapper);
 
-      const duration = 2000; // 2초 유지
+      const duration = 800; // 0.8초 유지
       const progressBar = toast.querySelector('.custom-toast-progress');
 
       // 3. 브라우저 렌더링 직후 게이지 바 애니메이션 시작
@@ -238,6 +238,9 @@
             -webkit-user-select: text !important;
         }
 		.btn-copy-swal {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
     		background-color: #736252;
     		color: #ffffff;
 		    border: none;
