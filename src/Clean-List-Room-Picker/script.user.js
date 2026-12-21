@@ -117,11 +117,11 @@
   		checkoutRooms += roomFloors[floorDigit].join(" ") + "\n";
 	  }
 	  //let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b>\n` + checkoutRooms;
-	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b> <button type="button" class="copy-btn" data-copy="${checkoutRooms.trim()}">복사</button>\n` + checkoutRooms;
+	  let checkoutRoomsText = `<b>체크아웃 예정(${dueOutCount}):</b> <button type="button" class="btn-copy-swal" data-copy="${checkoutRooms.trim()}">복사</button>\n` + checkoutRooms;
 	
 	  // 이틀 이상 퇴실 룸 문자열 생성
 	  //let stayRoomsText = `<b>연박(${stayCount}):</b>\n${stayRooms.join(" ")}`;
-	  let stayRoomsText = `<b>연박(${stayCount}):</b> <button type="button" class="copy-btn" data-copy="${stayRooms.join(" ")}">복사</button>\n${stayRooms.join(" ")}`;
+	  let stayRoomsText = `<b>연박(${stayCount}):</b> <button type="button" class="btn-copy-swal" data-copy="${stayRooms.join(" ")}">복사</button>\n${stayRooms.join(" ")}`;
 	  sortHeader(innerDoc)
 	  sortHeader(innerDoc)
 	
@@ -140,6 +140,41 @@
 	  
 
     const resultText = await extractRoomNumber();
+
+	// 모달을 닫지 않고 우측 상단에 띄우는 SweetAlert2 스타일 Toast 함수
+    function showCopyToast(message) {
+      const existingToast = document.getElementById('custom-swal-toast');
+      if (existingToast) existingToast.remove();
+
+      const toast = document.createElement('div');
+      toast.id = 'custom-swal-toast';
+      toast.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="color:#a5dc86; font-size:20px; font-weight:bold;">✔</span>
+          <span style="color:#545454; font-size:15px; font-weight:600;">${message}</span>
+        </div>
+      `;
+      toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 10000000;
+        background: #ffffff;
+        padding: 14px 20px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        border-left: 5px solid #736252;
+        font-family: inherit;
+        animation: fadeInDown 0.3s ease;
+      `;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 1800);
+    }
     
     Swal.fire({
       title: "추출 결과",
@@ -157,6 +192,27 @@
             user-select: text !important;
             -webkit-user-select: text !important;
         }
+		.btn-copy-swal {
+    		background-color: #736252;
+    		color: #ffffff;
+		    border: none;
+		    border-radius: 0.25em; /* Swal 기본 버튼 둥글기 */
+		    padding: 0.625em 1.1em; /* Swal 기본 버튼 여백 */
+		    font-size: 1em;
+		    font-weight: 500;
+		    cursor: pointer;
+		    box-shadow: 0 0 0 3px transparent;
+		    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  		}
+		/* 마우스를 올렸을 때 살짝 어두워지는 효과 */
+		.btn-copy-swal:hover {
+			background-color: #5e5043; 
+		}
+		/* 클릭 시 포커스 링 효과 */
+		.btn-copy-swal:focus {
+			outline: none;
+			box-shadow: 0 0 0 3px rgba(115, 98, 82, 0.4);
+		}
       </style>${resultText}
       `,
 	  didOpen: (popup) => {
@@ -164,20 +220,25 @@
         if (box) {
           ['selectstart', 'mousedown', 'copy'].forEach(evt => box.addEventListener(evt, e => e.stopPropagation()));
         }
-		popup.querySelectorAll('.copy-btn').forEach(btn => {
+		// 클래스명을 .btn-copy-swal 로 일치시킴
+        popup.querySelectorAll('.btn-copy-swal').forEach(btn => {
           btn.onclick = () => {
-            navigator.clipboard.writeText(btn.dataset.copy);
-            btn.textContent = '복사됨!';
-            setTimeout(() => btn.textContent = '복사', 1000);
-		  };
-		});
+            navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+              showCopyToast('클립보드에 복사되었습니다!');
+            });
+          };
+        });
       },
       confirmButtonText: '확인',
       confirmButtonColor: "#736252",
       icon: "success", 
     });
-
-	}
+      },
+      confirmButtonText: '확인',
+      confirmButtonColor: "#736252",
+      icon: "success", 
+    });
+  }
 
   // ==========================================
   // 모든 iframe 및 Main Document 탐색 함수
