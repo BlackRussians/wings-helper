@@ -153,7 +153,7 @@
       wrapper.id = 'custom-swal-toast-wrapper';
       wrapper.style.cssText = `
         position: fixed;
-        bottom: 80px;
+        bottom: 65px;
         left: 50%;
         transform: translateX(-50%);
         z-index: 10000000;
